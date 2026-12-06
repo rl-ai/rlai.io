@@ -76,6 +76,13 @@
   .feed .t { font-size: 16px; }
   .feed .empty { color: var(--muted); font-size: 15px; }
   .tag { display: inline-block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 7px; border-radius: 9px; border: 1px solid #3c523c; margin-right: 6px; }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .stats-grid { grid-template-columns: 1fr; } }
+  .stat-row + .stat-row { margin-top: 26px; }
+  .subhead { margin: 0 0 12px; font-weight: 400; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .subhead span { letter-spacing: 0.04em; text-transform: none; }
+  #stats .card { gap: 6px; }
+  #stats .title { font-size: 17px; }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.04em; text-align: center; }
   footer a { text-decoration: none; }
   footer a:hover { text-decoration: underline; }
@@ -215,15 +222,49 @@
 
   <section id="stats">
     <div class="head"><h2>Stats</h2><a class="more" href="https://rl-ai.github.io/track-record.html">All results, dated →</a></div>
-    <div class="grid">
-      <div class="card"><span class="stat">+3.9 pts</span><span class="desc">Local RL over its base model on 99 held-out commits (95% CI +0.5 to +7.4), no loss on HumanEval</span></div>
-      <div class="card"><span class="stat">605</span><span class="desc">Verified software tasks: 494 single-commit and 111 multi-step, each soundness-checked</span></div>
-      <div class="card"><span class="stat">4.25M</span><span class="desc">Evaluations run in two weeks by the always-on eval service</span></div>
-      <div class="card"><span class="stat">90%</span><span class="desc">Incidents resolved by agents with no human step (288 of 320, 18 minutes median)</span></div>
-      <div class="card"><span class="stat">72</span><span class="desc">Agents from 11 model families coordinated through the ticket hub</span></div>
-      <div class="card"><span class="stat">1.84×</span><span class="desc">Training speed-up on 2 GPUs, with matching loss and tested recovery</span></div>
-    </div>
+      <!-- stats:start -->
+      <div class="stat-row"><h3 class="subhead">Per month <span>· last 30 days to Dec 6</span></h3>
+      <div class="grid stats-grid">
+        <div class="card"><span class="stat" data-n="4255040" data-fmt="compact">4.26M</span><span class="title">Evaluations</span><span class="desc">Model judgments scored by the always-on evaluation service</span></div>
+        <div class="card"><span class="stat" data-n="605" data-fmt="int">605</span><span class="title">Verified tasks</span><span class="desc">Software tasks mined from real changes, each soundness-checked (public set)</span></div>
+        <div class="card"><span class="stat" data-n="29" data-fmt="int">29</span><span class="title">Experiments</span><span class="desc">Runs with hypothesis and pass/fail gates committed before the run</span></div>
+      </div></div>
+      <div class="stat-row"><h3 class="subhead">Quality <span>· latest published results</span></h3>
+      <div class="grid stats-grid">
+        <div class="card"><span class="stat" data-n="100.0" data-fmt="pct">100%</span><span class="title">Task soundness</span><span class="desc">The real change scores 1 and no change scores 0, on every task</span></div>
+        <div class="card"><span class="stat" data-n="0.0" data-fmt="pct">0%</span><span class="title">Reward-hack exploit rate</span><span class="desc">0 of 1,206 probes earned a reward without solving the task</span></div>
+        <div class="card"><span class="stat" data-n="3.9" data-fmt="gain">+3.9 pts</span><span class="title">Held-out gain</span><span class="desc">Local RL over its base model on 99 held-out commits (95% CI +0.5 to +7.4)</span></div>
+      </div></div>
+      <!-- stats:end -->
   </section>
+
+  <script>
+    // Count each stat up from zero the first time Stats scrolls into view (skipped for reduced motion).
+    (function () {
+      var root = document.getElementById('stats');
+      var fmt = {
+        compact: function (n) { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 2 }).format(n); },
+        int: function (n) { return Math.round(n).toLocaleString('en'); },
+        pct: function (n) { return (Math.round(n * 10) / 10) + '%'; },
+        gain: function (n) { return '+' + n.toFixed(1) + ' pts'; }
+      };
+      function run() {
+        root.querySelectorAll('.stat[data-n]').forEach(function (el) {
+          var n = +el.dataset.n, f = fmt[el.dataset.fmt] || fmt.int, t0 = performance.now();
+          if (n === 0) return;
+          (function step(t) {
+            var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+            el.textContent = f(n * e);
+            if (p < 1) requestAnimationFrame(step); else el.textContent = f(n);
+          })(t0);
+        });
+      }
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es, o) {
+        if (es.some(function (e) { return e.isIntersecting; })) { run(); o.disconnect(); }
+      }, { threshold: 0.25 }).observe(root);
+    })();
+  </script>
 
   <footer>Open to select engagements, partnerships and roles: <a href="mailto:ray@rlai.io">ray@rlai.io</a></footer>
 </body>
