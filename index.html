@@ -102,7 +102,23 @@
       <!-- posts:end -->
     </div>
     <iframe class="subscribe" src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" loading="lazy"></iframe>
-    <script async src="https://substack.com/embedjs/embed.js" charset="utf-8"></script>
+    <script>
+      // Substack's own post embeds (the same /embed/p/<slug> iframes substack.com/embedjs/embed.js builds). Inlined
+      // because that script reuses a /g regex, so it skips every second embed on a page.
+      document.querySelectorAll('.substack-post-embed').forEach(function (el) {
+        var a = el.querySelector('[data-post-link]'), m = a && /^(https:\/\/[^/]+)\/p\/([^/?#]+)/.exec(a.href);
+        if (!m) return;
+        var f = document.createElement('iframe'), u = new URL(m[1] + '/embed/p/' + m[2]);
+        u.searchParams.set('origin', location.origin); u.searchParams.set('fullURL', location.href);
+        f.src = u; f.title = a.textContent; f.scrolling = 'no'; f.height = 470; f.loading = 'lazy';
+        f.sandbox = 'allow-scripts allow-same-origin allow-top-navigation allow-popups';
+        f.style.cssText = 'border:none;display:block;width:100%';
+        addEventListener('message', function (e) {
+          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) f.height = e.data.iframeHeight;
+        });
+        el.replaceChildren(f);
+      });
+    </script>
   </section>
 
   <section id="github">
