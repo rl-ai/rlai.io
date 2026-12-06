@@ -17,34 +17,141 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #0e170e; --ink: #e9f4e7; --muted: #9fb39d; --line: #2a3a2a; }
+  :root { --bg: #0e170e; --ink: #e9f4e7; --muted: #9fb39d; --line: #2a3a2a; --card: #132013; --hover: #1a2b1a; }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font-family: "Jost", system-ui, sans-serif; font-weight: 300; min-height: 100vh; display: flex;
-         flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; text-align: center; }
-  main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  body { font-family: "Jost", system-ui, sans-serif; font-weight: 300; padding: 32px 16px 48px; }
+  a { color: var(--ink); }
+  header, section, footer { width: min(1040px, 100%); margin: 0 auto; }
+  header { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   h1.mark { margin: 0 0 12px; width: min(1100px, 100%); }
   h1.mark img { width: 100%; height: auto; display: block; }
   p.line { font-size: clamp(17px, 2.4vw, 21px); letter-spacing: 0.02em; line-height: 1.5; max-width: 34em; margin: 8px 0 28px; }
   nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
-  nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+  nav a { text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
   nav a:hover, nav a:focus-visible { border-bottom-color: var(--muted); outline: none; }
-  .contact { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.04em; }
-  .contact a { color: var(--ink); text-decoration: none; }
-  .contact a:hover { text-decoration: underline; }
+  section { padding: 56px 0 8px; border-top: 1px solid var(--line); margin-top: 40px; scroll-margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h2 { font-weight: 400; font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; margin: 0; }
+  .more { color: var(--muted); font-size: 15px; text-decoration: none; letter-spacing: 0.04em; }
+  .more:hover { color: var(--ink); }
+  .intro { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 46em; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 12px; text-decoration: none; transition: background .15s, border-color .15s; }
+  a.card:hover, a.card:focus-visible { background: var(--hover); border-color: #3c523c; outline: none; }
+  .meta { color: var(--muted); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .title { font-size: 19px; font-weight: 400; line-height: 1.35; }
+  .desc { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
+  .stat { font-size: clamp(30px, 4.5vw, 40px); font-weight: 300; letter-spacing: 0.01em; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.04em; text-align: center; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-  <main>
+  <header>
     <h1 class="mark"><img src="mark.png" width="1216" height="528" alt="RL AI"></h1>
     <p class="line">RL environments, evals and verified training data for open-weight models.</p>
-    <nav aria-label="Links">
-      <a href="https://rl-ai.github.io/">Work</a>
-      <a href="https://rl-ai.github.io/track-record.html">Track record</a>
-      <a href="https://rlailabs.substack.com/">Write-ups</a>
-      <a href="https://github.com/rl-ai">GitHub</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#write-ups">Write-ups</a>
+      <a href="#github">GitHub</a>
+      <a href="#stats">Stats</a>
     </nav>
-    <div class="contact">Open to select engagements, partnerships and roles: <a href="mailto:ray@rlai.io">ray@rlai.io</a></div>
-  </main>
+  </header>
+
+  <section id="work">
+    <div class="head"><h2>Work</h2><a class="more" href="https://rl-ai.github.io/">rl-ai.github.io →</a></div>
+    <p class="intro">Training signal from data that's already verified: a codebase's own tests, a knowledge base's approved answers. Every run has a pre-registered run card, and failed runs stay on the record.</p>
+    <div class="grid">
+      <a class="card" href="https://rl-ai.github.io/">
+        <span class="meta">Environments</span>
+        <span class="title">RL environments from software history</span>
+        <span class="desc">Every real code change becomes a task, and the change's own tests decide the reward. Single commits now; multi-step maintenance tasks for agents next.</span>
+      </a>
+      <a class="card" href="https://rl-ai.github.io/services.html">
+        <span class="meta">Evals</span>
+        <span class="title">Evaluation sets and judge calibration</span>
+        <span class="desc">Held-out sets with pass/fail bars and per-item difficulty ratings, and audits of the evals or LLM judges you already use.</span>
+      </a>
+      <a class="card" href="https://rl-ai.github.io/services.html">
+        <span class="meta">Data and training</span>
+        <span class="title">Verified datasets and training runs</span>
+        <span class="desc">Data checked by execution or construction, licence- and secret-scanned, and open-weight models tuned on it against gates set before the run.</span>
+      </a>
+      <a class="card" href="https://rl-ai.github.io/partners.html">
+        <span class="meta">Work together</span>
+        <span class="title">Engagements, partnerships and roles</span>
+        <span class="desc">A one-page brief for each path: services, partners and hiring.</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="write-ups">
+    <div class="head"><h2>Write-ups</h2><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a></div>
+    <div class="grid">
+      <!-- posts:start -->
+      <a class="card" href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">
+        <span class="meta">Dec 5, 2026</span>
+        <span class="title">Update: local RL beats the base model on held-out code</span>
+        <span class="desc">Turning a codebase into a verifiable RL environment, update 2.</span>
+      </a>
+      <a class="card" href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">
+        <span class="meta">Dec 3, 2026</span>
+        <span class="title">Turning a codebase into a verifiable reward for local RLVR</span>
+        <span class="desc">Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</span>
+      </a>
+      <a class="card" href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">
+        <span class="meta">Nov 26, 2026</span>
+        <span class="title">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</span>
+        <span class="desc">Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</span>
+      </a>
+      <!-- posts:end -->
+    </div>
+  </section>
+
+  <section id="github">
+    <div class="head"><h2>GitHub</h2><a class="more" href="https://github.com/rl-ai">github.com/rl-ai →</a></div>
+    <div class="grid">
+      <!-- repos:start -->
+      <a class="card" href="https://github.com/rl-ai/local-rlvr">
+        <span class="meta">Python · Apache-2.0</span>
+        <span class="title">local-rlvr</span>
+        <span class="desc">Local RLVR from verified data: method, run cards and pass criteria</span>
+      </a>
+      <a class="card" href="https://github.com/rl-ai/ticket-hub">
+        <span class="meta">Python · Apache-2.0</span>
+        <span class="title">ticket-hub</span>
+        <span class="desc">Ticket hub: durable, ticket-centric coordination for agent fleets</span>
+      </a>
+      <a class="card" href="https://github.com/rl-ai/anon-gw">
+        <span class="meta">Python · Apache-2.0</span>
+        <span class="title">anon-gw</span>
+        <span class="desc">Local anonymization gateway for cloud AI: pseudonymize identity, strip secrets and proprietary content, route egress — before anything leaves your machine</span>
+      </a>
+      <a class="card" href="https://github.com/rl-ai/aerial">
+        <span class="meta">Python · Apache-2.0</span>
+        <span class="title">aerial</span>
+        <span class="desc">Aerial: pilot-less, automated agent ops</span>
+      </a>
+      <!-- repos:end -->
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="head"><h2>Stats</h2><a class="more" href="https://rl-ai.github.io/track-record.html">All results, dated →</a></div>
+    <div class="grid">
+      <div class="card"><span class="stat">+3.9 pts</span><span class="desc">Local RL over its base model on 99 held-out commits (95% CI +0.5 to +7.4), no loss on HumanEval</span></div>
+      <div class="card"><span class="stat">605</span><span class="desc">Verified software tasks: 494 single-commit and 111 multi-step, each soundness-checked</span></div>
+      <div class="card"><span class="stat">4.25M</span><span class="desc">Evaluations run in two weeks by the always-on eval service</span></div>
+      <div class="card"><span class="stat">90%</span><span class="desc">Incidents resolved by agents with no human step (288 of 320, 18 minutes median)</span></div>
+      <div class="card"><span class="stat">72</span><span class="desc">Agents from 11 model families coordinated through the ticket hub</span></div>
+      <div class="card"><span class="stat">1.84×</span><span class="desc">Training speed-up on 2 GPUs, with matching loss and tested recovery</span></div>
+    </div>
+  </section>
+
+  <footer>Open to select engagements, partnerships and roles: <a href="mailto:ray@rlai.io">ray@rlai.io</a></footer>
 </body>
 </html>
