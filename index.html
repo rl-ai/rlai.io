@@ -45,9 +45,20 @@
   .title { font-size: 19px; font-weight: 400; line-height: 1.35; }
   .desc { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
   .stat { font-size: clamp(30px, 4.5vw, 40px); font-weight: 300; letter-spacing: 0.01em; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
-  .embeds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 14px; align-items: start; }
-  .embeds .substack-post-embed, .embeds iframe { max-width: 100% !important; margin: 0 !important; }
-  .subscribe { display: block; width: min(480px, 100%); height: 320px; margin: 22px auto 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 2px; padding: 2px 2px 14px;
+           scrollbar-width: thin; scrollbar-color: #3c523c transparent; overscroll-behavior-x: contain; }
+  .strip::-webkit-scrollbar { height: 8px; } .strip::-webkit-scrollbar-thumb { background: #3c523c; border-radius: 4px; }
+  .tile { flex: 0 0 min(340px, 84vw); scroll-snap-align: start; border-radius: 12px; overflow: hidden; background: #fff;
+          border: 1px solid var(--line); height: var(--tile-h, 520px); }
+  .tile iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .tile.substack-post-embed { color: #222; padding: 0; }
+  .tile.sub { display: flex; flex-direction: column; justify-content: center; }
+  .tile.sub iframe { height: 320px; }
+  .arrows { display: flex; gap: 8px; align-items: center; }
+  .arrows button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+                   font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+  .arrows button:hover { background: var(--hover); border-color: #3c523c; }
+  @media (hover: none) { .arrows button { display: none; } }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.04em; text-align: center; }
   footer a { text-decoration: none; }
   footer a:hover { text-decoration: underline; }
@@ -93,30 +104,41 @@
   </section>
 
   <section id="posts">
-    <div class="head"><h2>Posts</h2><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a></div>
-    <div class="embeds">
+    <div class="head"><h2>Posts</h2>
+      <div class="arrows"><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a>
+        <button type="button" data-dir="-1" aria-label="Previous posts">‹</button><button type="button" data-dir="1" aria-label="Next posts">›</button></div></div>
+    <div class="strip" id="post-strip">
       <!-- posts:start -->
       <div class="substack-post-embed"><p lang="en">Update: local RL beats the base model on held-out code</p><p>Turning a codebase into a verifiable RL environment, update 2.</p><a data-post-link href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">Read on Substack</a></div>
       <div class="substack-post-embed"><p lang="en">Turning a codebase into a verifiable reward for local RLVR</p><p>Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</p><a data-post-link href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">Read on Substack</a></div>
       <div class="substack-post-embed"><p lang="en">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</p><p>Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</p><a data-post-link href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">Read on Substack</a></div>
       <!-- posts:end -->
+      <div class="tile sub"><iframe src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" scrolling="no"></iframe></div>
     </div>
-    <iframe class="subscribe" src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" loading="lazy"></iframe>
     <script>
       // Substack's own post embeds (the same /embed/p/<slug> iframes substack.com/embedjs/embed.js builds). Inlined
       // because that script reuses a /g regex, so it skips every second embed on a page.
-      document.querySelectorAll('.substack-post-embed').forEach(function (el) {
+      // Every tile takes the height of the tallest card, so the row reads as one even strip.
+      var strip = document.getElementById('post-strip'), heights = [];
+      function fit() { var h = Math.max.apply(null, heights.concat([470])); strip.style.setProperty('--tile-h', h + 'px'); }
+      document.querySelectorAll('.substack-post-embed').forEach(function (el, i) {
         var a = el.querySelector('[data-post-link]'), m = a && /^(https:\/\/[^/]+)\/p\/([^/?#]+)/.exec(a.href);
         if (!m) return;
         var f = document.createElement('iframe'), u = new URL(m[1] + '/embed/p/' + m[2]);
         u.searchParams.set('origin', location.origin); u.searchParams.set('fullURL', location.href);
-        f.src = u; f.title = a.textContent; f.scrolling = 'no'; f.height = 470; f.loading = 'lazy';
+        f.src = u; f.title = a.textContent; f.scrolling = 'no';
         f.sandbox = 'allow-scripts allow-same-origin allow-top-navigation allow-popups';
-        f.style.cssText = 'border:none;display:block;width:100%';
         addEventListener('message', function (e) {
-          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) f.height = e.data.iframeHeight;
+          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) { heights[i] = +e.data.iframeHeight; fit(); }
         });
+        el.classList.add('tile');
         el.replaceChildren(f);
+      });
+      document.querySelectorAll('#posts .arrows button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = strip.querySelector('.tile'), step = t ? t.getBoundingClientRect().width + 14 : 340;
+          strip.scrollBy({ left: step * +b.dataset.dir, behavior: 'smooth' });
+        });
       });
     </script>
   </section>
