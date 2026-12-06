@@ -23,7 +23,7 @@
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body { font-family: "Jost", system-ui, sans-serif; font-weight: 300; padding: 32px 16px 48px; }
   a { color: var(--ink); }
-  header, section, footer { width: min(1040px, 100%); margin: 0 auto; }
+  header, section, footer { width: min(1200px, 100%); margin: 0 auto; }
   header { min-height: calc(100vh - 80px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
   h1.mark { margin: 0 0 12px; width: min(1100px, 100%); }
   h1.mark img { width: 100%; height: auto; display: block; }
@@ -37,6 +37,8 @@
   .more { color: var(--muted); font-size: 15px; text-decoration: none; letter-spacing: 0.04em; }
   .more:hover { color: var(--ink); }
   .intro { color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 46em; margin: 0 0 22px; }
+  .about .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .about .grid { grid-template-columns: 1fr; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; }
   .card { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; background: var(--card); border: 1px solid var(--line);
           border-radius: 12px; text-decoration: none; transition: background .15s, border-color .15s; }
@@ -82,13 +84,13 @@
     <p class="line">RL environments, evals and verified training data for open-weight models.</p>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#posts">Posts</a>
       <a href="#github">GitHub</a>
+      <a href="#posts">Posts</a>
       <a href="#stats">Stats</a>
     </nav>
   </header>
 
-  <section id="about">
+  <section id="about" class="about">
     <div class="head"><h2>About</h2><a class="more" href="https://rl-ai.github.io/">rl-ai.github.io →</a></div>
     <p class="intro">Training signal from data that's already verified: a codebase's own tests, a knowledge base's approved answers. Every run has a pre-registered run card, and failed runs stay on the record.</p>
     <div class="grid">
@@ -113,36 +115,6 @@
         <span class="desc">A one-page brief for each path: services, partners and hiring.</span>
       </a>
     </div>
-  </section>
-
-  <section id="posts">
-    <div class="head"><h2>Posts</h2><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a></div>
-    <div class="embeds">
-      <!-- posts:start -->
-      <div class="substack-post-embed"><p lang="en">Update: local RL beats the base model on held-out code</p><p>Turning a codebase into a verifiable RL environment, update 2.</p><a data-post-link href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">Read on Substack</a></div>
-      <div class="substack-post-embed"><p lang="en">Turning a codebase into a verifiable reward for local RLVR</p><p>Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</p><a data-post-link href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">Read on Substack</a></div>
-      <div class="substack-post-embed"><p lang="en">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</p><p>Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</p><a data-post-link href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">Read on Substack</a></div>
-      <!-- posts:end -->
-    </div>
-    <a class="morelink" href="https://rlailabs.substack.com/archive">More posts on Substack →</a>
-    <iframe class="subscribe" src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" loading="lazy"></iframe>
-    <script>
-      // Substack's own post embeds (the same /embed/p/<slug> iframes substack.com/embedjs/embed.js builds). Inlined
-      // because that script reuses a /g regex, so it skips every second embed on a page.
-      document.querySelectorAll('.substack-post-embed').forEach(function (el) {
-        var a = el.querySelector('[data-post-link]'), m = a && /^(https:\/\/[^/]+)\/p\/([^/?#]+)/.exec(a.href);
-        if (!m) return;
-        var f = document.createElement('iframe'), u = new URL(m[1] + '/embed/p/' + m[2]);
-        u.searchParams.set('origin', location.origin); u.searchParams.set('fullURL', location.href);
-        f.src = u; f.title = a.textContent; f.scrolling = 'no'; f.height = 470; f.loading = 'lazy';
-        f.sandbox = 'allow-scripts allow-same-origin allow-top-navigation allow-popups';
-        f.style.cssText = 'border:none;display:block;width:100%';
-        addEventListener('message', function (e) {
-          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) f.height = e.data.iframeHeight;
-        });
-        el.replaceChildren(f);
-      });
-    </script>
   </section>
 
   <section id="github">
@@ -209,6 +181,36 @@
       </a>
       <!-- repos:end -->
     </div>
+  </section>
+
+  <section id="posts">
+    <div class="head"><h2>Posts</h2><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a></div>
+    <div class="embeds">
+      <!-- posts:start -->
+      <div class="substack-post-embed"><p lang="en">Update: local RL beats the base model on held-out code</p><p>Turning a codebase into a verifiable RL environment, update 2.</p><a data-post-link href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">Read on Substack</a></div>
+      <div class="substack-post-embed"><p lang="en">Turning a codebase into a verifiable reward for local RLVR</p><p>Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</p><a data-post-link href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">Read on Substack</a></div>
+      <div class="substack-post-embed"><p lang="en">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</p><p>Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</p><a data-post-link href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">Read on Substack</a></div>
+      <!-- posts:end -->
+    </div>
+    <a class="morelink" href="https://rlailabs.substack.com/archive">More posts on Substack →</a>
+    <iframe class="subscribe" src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" loading="lazy"></iframe>
+    <script>
+      // Substack's own post embeds (the same /embed/p/<slug> iframes substack.com/embedjs/embed.js builds). Inlined
+      // because that script reuses a /g regex, so it skips every second embed on a page.
+      document.querySelectorAll('.substack-post-embed').forEach(function (el) {
+        var a = el.querySelector('[data-post-link]'), m = a && /^(https:\/\/[^/]+)\/p\/([^/?#]+)/.exec(a.href);
+        if (!m) return;
+        var f = document.createElement('iframe'), u = new URL(m[1] + '/embed/p/' + m[2]);
+        u.searchParams.set('origin', location.origin); u.searchParams.set('fullURL', location.href);
+        f.src = u; f.title = a.textContent; f.scrolling = 'no'; f.height = 470; f.loading = 'lazy';
+        f.sandbox = 'allow-scripts allow-same-origin allow-top-navigation allow-popups';
+        f.style.cssText = 'border:none;display:block;width:100%';
+        addEventListener('message', function (e) {
+          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) f.height = e.data.iframeHeight;
+        });
+        el.replaceChildren(f);
+      });
+    </script>
   </section>
 
   <section id="stats">
