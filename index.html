@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="RL AI">
 <meta property="og:description" content="RL environments, evals and verified training data for open-weight models.">
-<meta property="og:image" content="https://rlai.io/logo-500.png">
+<meta property="og:image" content="https://rlai.io/og.png">
 <meta property="og:url" content="https://rlai.io/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,9 @@
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body { font-family: "Jost", system-ui, sans-serif; font-weight: 300; min-height: 100vh; display: flex;
          flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; text-align: center; }
-  img.logo { width: min(420px, 82vw); height: auto; display: block; }
+  main { width: 100%; display: flex; flex-direction: column; align-items: center; }
+  img.logo { width: min(1100px, 100%); height: auto; display: block; }
+  @media (max-width: 700px) { img.logo { width: min(420px, 82vw); } }
   p.line { font-size: clamp(17px, 2.4vw, 21px); letter-spacing: 0.02em; line-height: 1.5; max-width: 34em; margin: 8px 0 28px; }
   nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
   nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
@@ -34,7 +36,12 @@
 </head>
 <body>
   <main>
-    <h1 style="margin:0"><img class="logo" src="logo.png" width="640" height="640" alt="RL AI"></h1>
+    <h1 style="margin:0">
+      <picture>
+        <source media="(max-width: 700px)" srcset="logo.png" width="640" height="640">
+        <img class="logo" src="header.png" width="1640" height="640" alt="RL AI">
+      </picture>
+    </h1>
     <p class="line">RL environments, evals and verified training data for open-weight models.</p>
     <nav aria-label="Links">
       <a href="https://rl-ai.github.io/">Work</a>
