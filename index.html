@@ -47,11 +47,14 @@
   .title { font-size: 19px; font-weight: 400; line-height: 1.35; }
   .desc { color: var(--muted); font-size: 15.5px; line-height: 1.55; }
   .stat { font-size: clamp(30px, 4.5vw, 40px); font-weight: 300; letter-spacing: 0.01em; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; }
-  .embeds { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: start; }
-  .embeds .substack-post-embed { width: 100%; }
-  .morelink { display: block; margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
+  .posts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .posts-grid { grid-template-columns: 1fr; } }
+  .card.post { padding: 0 0 20px; overflow: hidden; }
+  .card.post > span { padding: 0 22px; }
+  .card.post .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; display: block; background: #fff; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .morelinks { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 18px; }
+  .morelink { display: block; text-align: center; color: var(--muted); font-size: 15px; letter-spacing: 0.06em; text-decoration: none; }
   .morelink:hover { color: var(--ink); }
-  .subscribe { display: block; width: min(500px, 100%); height: 320px; margin: 22px auto 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
   .panel h3 { margin: 0 0 12px; font-weight: 400; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
   .cal { margin-bottom: 14px; }
@@ -185,32 +188,29 @@
 
   <section id="posts">
     <div class="head"><h2>Posts</h2><a class="more" href="https://rlailabs.substack.com/">rlailabs.substack.com →</a></div>
-    <div class="embeds">
+    <div class="grid posts-grid">
       <!-- posts:start -->
-      <div class="substack-post-embed"><p lang="en">Update: local RL beats the base model on held-out code</p><p>Turning a codebase into a verifiable RL environment, update 2.</p><a data-post-link href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">Read on Substack</a></div>
-      <div class="substack-post-embed"><p lang="en">Turning a codebase into a verifiable reward for local RLVR</p><p>Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</p><a data-post-link href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">Read on Substack</a></div>
-      <div class="substack-post-embed"><p lang="en">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</p><p>Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</p><a data-post-link href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">Read on Substack</a></div>
+      <a class="card post" href="https://rlailabs.substack.com/p/update-local-rl-beats-the-base-model">
+        <img class="cover" src="https://substackcdn.com/image/fetch/$s_!f1eJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0a9f33e1-beee-4f5c-92e8-b773c9027ca1_1424x300.png" alt="" loading="lazy">
+        <span class="meta">Dec 5, 2026</span>
+        <span class="title">Update: local RL beats the base model on held-out code</span>
+        <span class="desc">Turning a codebase into a verifiable RL environment, update 2.</span>
+      </a>
+      <a class="card post" href="https://rlailabs.substack.com/p/turning-a-codebase-into-a-verifiable">
+        <img class="cover" src="https://substackcdn.com/image/fetch/$s_!3FMp!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9957413e-7d6d-4621-89ff-35e7d5998509_1344x834.png" alt="" loading="lazy">
+        <span class="meta">Dec 3, 2026</span>
+        <span class="title">Turning a codebase into a verifiable reward for local RLVR</span>
+        <span class="desc">Tests as the Verifiable Rewards for local RLVR. Part 1: setup and pass criteria.</span>
+      </a>
+      <a class="card post" href="https://rlailabs.substack.com/p/construction-labels-reasoning-trace">
+        <img class="cover" src="https://substackcdn.com/image/fetch/$s_!Tte7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0e7e6fe1-4547-4f9a-b6e1-de87c3507385_1415x1069.png" alt="" loading="lazy">
+        <span class="meta">Nov 26, 2026</span>
+        <span class="title">Construction Labels, Reasoning-Trace SFT and GRPO for a Small LLM Judge</span>
+        <span class="desc">Tuning Qwen3-8B to complete 28% more reviews and reduce the second-pass reviewer backlog by 9%</span>
+      </a>
       <!-- posts:end -->
     </div>
-    <a class="morelink" href="https://rlailabs.substack.com/archive">More posts on Substack →</a>
-    <iframe class="subscribe" src="https://rlailabs.substack.com/embed" title="Subscribe on Substack" loading="lazy"></iframe>
-    <script>
-      // Substack's own post embeds (the same /embed/p/<slug> iframes substack.com/embedjs/embed.js builds). Inlined
-      // because that script reuses a /g regex, so it skips every second embed on a page.
-      document.querySelectorAll('.substack-post-embed').forEach(function (el) {
-        var a = el.querySelector('[data-post-link]'), m = a && /^(https:\/\/[^/]+)\/p\/([^/?#]+)/.exec(a.href);
-        if (!m) return;
-        var f = document.createElement('iframe'), u = new URL(m[1] + '/embed/p/' + m[2]);
-        u.searchParams.set('origin', location.origin); u.searchParams.set('fullURL', location.href);
-        f.src = u; f.title = a.textContent; f.scrolling = 'no'; f.height = 470; f.loading = 'lazy';
-        f.sandbox = 'allow-scripts allow-same-origin allow-top-navigation allow-popups';
-        f.style.cssText = 'border:none;display:block;width:100%';
-        addEventListener('message', function (e) {
-          if (e.origin === m[1] && e.source === f.contentWindow && e.data && e.data.iframeHeight) f.height = e.data.iframeHeight;
-        });
-        el.replaceChildren(f);
-      });
-    </script>
+    <div class="morelinks"><a class="morelink" href="https://rlailabs.substack.com/archive">More posts →</a><a class="morelink" href="https://rlailabs.substack.com/subscribe">Subscribe on Substack →</a></div>
   </section>
 
   <section id="stats">

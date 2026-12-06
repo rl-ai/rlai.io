@@ -24,11 +24,16 @@ def posts(n=3):
         def f(tag):
             m = re.search(rf"<{tag}>(.*?)</{tag}>", it, re.S)
             return html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1))).strip() if m else ""
-        # Substack's own post embed: embed.js swaps each block for Substack's card; the text stays as the fallback
+        d = email.utils.parsedate_to_datetime(f("pubDate"))
+        img = re.search(r'<enclosure[^>]*url="([^"]+)"', it)
+        cover = (f'        <img class="cover" src="{html.escape(html.unescape(img.group(1)))}" alt="" loading="lazy">\n'
+                 if img else "")
         out.append(
-            f'      <div class="substack-post-embed"><p lang="en">{html.escape(f("title"))}</p>'
-            f'<p>{html.escape(f("description"))}</p>'
-            f'<a data-post-link href="{html.escape(f("link"))}">Read on Substack</a></div>')
+            f'      <a class="card post" href="{html.escape(f("link"))}">\n{cover}'
+            f'        <span class="meta">{d.strftime("%b %-d, %Y")}</span>\n'
+            f'        <span class="title">{html.escape(f("title"))}</span>\n'
+            f'        <span class="desc">{html.escape(f("description"))}</span>\n'
+            f'      </a>')
     return "\n".join(out)
 
 
