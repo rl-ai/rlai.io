@@ -86,6 +86,11 @@
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; letter-spacing: 0.04em; text-align: center; }
   footer a { text-decoration: none; }
   footer a:hover { text-decoration: underline; }
+  .offer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .offer-list { grid-template-columns: 1fr; } }
+  .offer-list ul { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.7; }
+  .offer-list li span { color: var(--muted); }
+  .contact { margin-top: 18px; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -94,6 +99,7 @@
     <p class="line">RL environments, evals and verified training data for open-weight models.</p>
     <nav aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#work">Work with us</a>
       <a href="#github">GitHub</a>
       <a href="#posts">Posts</a>
       <a href="#stats">Stats</a>
@@ -125,6 +131,31 @@
         <span class="desc">A one-page brief for each path: services, partners and hiring.</span>
       </a>
     </div>
+  </section>
+
+  <section id="work">
+    <div class="head"><h2>Work with us</h2></div>
+    <div class="offer-list">
+      <div class="panel">
+        <h3>Services</h3>
+        <ul>
+          <li>Private model evaluations <span>· quality and cost on held-out tasks</span></li>
+          <li>Custom RL environments <span>· from your own codebases</span></li>
+          <li>Training runs <span>· open-weight models tuned on verified data</span></li>
+          <li>Eval and judge audits</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Datasets</h3>
+        <ul>
+          <li>Multi-step maintenance tasks <span>· full pack, refreshed monthly</span></li>
+          <li>Single-commit code tasks</li>
+          <li>Held-out benchmark sets <span>· with difficulty ratings</span></li>
+          <li>Licence- and secret-scanned training data</li>
+        </ul>
+      </div>
+    </div>
+    <p class="contact">Licensing, pilots and custom work: <a href="mailto:ray@rlai.io">ray@rlai.io</a></p>
   </section>
 
   <section id="github">
